@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../components/bottom_navigation.dart'; 
 
 class AboutApp extends StatelessWidget {
   const AboutApp({super.key});
@@ -7,6 +8,7 @@ class AboutApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFEAEFF3),
+      bottomNavigationBar: const CustomBottomBar(),
       body: Column(
         children: [
           Container(
@@ -21,10 +23,15 @@ class AboutApp extends StatelessWidget {
                   Positioned(
                     left: 20,
                     top: 20,
-                    child: const Icon(
-                      Icons.arrow_back,
-                      size: 30,
-                      color: Colors.black,
+                    child: IconButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/tasks');
+                      },
+                      icon: const Icon(
+                        Icons.arrow_back,
+                        size: 30,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
                   Positioned(
@@ -97,43 +104,6 @@ class AboutApp extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ),
-
-          Container(
-            height: 72,
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(18),
-                topRight: Radius.circular(18),
-              ),
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  top: 6,
-                  left: MediaQuery.of(context).size.width / 2 - 26,
-                  child: Container(
-                    width: 52,
-                    height: 52,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF1996E4),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black12,
-                          blurRadius: 4,
-                          offset: Offset(0, 4),
-                        )
-                      ],
-                    ),
-                    child: const Icon(Icons.add, color: Colors.white, size: 35),
-                  ),
-                ),
-              ],
             ),
           ),
         ],

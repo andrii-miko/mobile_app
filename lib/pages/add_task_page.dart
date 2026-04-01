@@ -23,23 +23,33 @@ class AddTaskPage extends StatelessWidget {
                       Positioned(
                         left: 28,
                         top: 82,
-                        child: Text(
-                          'My tasks',
-                          style: TextStyle(
-                            color: Colors.black.withOpacity(0.61),
-                            fontSize: 24,
-                            fontFamily: 'Inria Sans',
-                            fontWeight: FontWeight.w400,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.pushNamed(context, '/tasks');
+                          },
+                          child: Text(
+                            'My tasks',
+                            style: TextStyle(
+                              color: Colors.black.withOpacity(0.61),
+                              fontSize: 24,
+                              fontFamily: 'Inria Sans',
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
                       ),
                       Positioned(
                         right: 20,
                         top: 53,
-                        child: Icon(
-                          Icons.help_outline,
-                          color: Colors.black.withOpacity(0.61),
-                          size: 45,
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, '/about');
+                          },
+                          icon: Icon(
+                            Icons.help_outline,
+                            color: Colors.black.withOpacity(0.61),
+                            size: 45,
+                          ),
                         ),
                       ),
                     ],
@@ -74,7 +84,7 @@ class AddTaskPage extends StatelessWidget {
                             _buildInputFieldInside(label: 'Title', height: 34),
                             const SizedBox(height: 15),
                             
-                            _buildInputFieldInside(label: 'Description', height: 280, ),
+                            _buildInputFieldInside(label: 'Description', height: 280),
                             const SizedBox(height: 20),
 
                             Container(
@@ -85,10 +95,10 @@ class AddTaskPage extends StatelessWidget {
                                 border: Border.all(color: const Color(0xFF060606), width: 2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Row(
+                              child: const Row(
                                 children: [
-                                  const Icon(Icons.calendar_month, size: 24, color: Color(0xFF060606)),
-                                  const SizedBox(width: 8),
+                                  Icon(Icons.calendar_month, size: 24, color: Color(0xFF060606)),
+                                  SizedBox(width: 8),
                                   Text(
                                     'Select Date',
                                     style: TextStyle(
@@ -98,8 +108,8 @@ class AddTaskPage extends StatelessWidget {
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
-                                  const Spacer(),
-                                  const Icon(Icons.keyboard_arrow_down, size: 22, color: Color(0xFF060606)),
+                                  Spacer(),
+                                  Icon(Icons.keyboard_arrow_down, size: 22, color: Color(0xFF060606)),
                                 ],
                               ),
                             ),
@@ -109,21 +119,26 @@ class AddTaskPage extends StatelessWidget {
                       
                       const SizedBox(height: 33), 
 
-                      Container(
-                        width: double.infinity,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1996E4),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            'ADD TO DO',
-                            style: TextStyle(
-                              color: Color(0xFF060606),
-                              fontSize: 16,
-                              fontFamily: 'Inria Sans',
-                              fontWeight: FontWeight.w700,
+                      GestureDetector(
+                        // onTap: () {
+                        //   Navigator.pop(context);
+                        // },
+                        child: Container(
+                          width: double.infinity,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF1996E4),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              'ADD TO DO',
+                              style: TextStyle(
+                                color: Color(0xFF060606),
+                                fontSize: 16,
+                                fontFamily: 'Inria Sans',
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),

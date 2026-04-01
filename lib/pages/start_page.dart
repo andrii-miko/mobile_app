@@ -16,12 +16,10 @@ class StartPage extends StatelessWidget {
             constraints: BoxConstraints(
               minHeight: MediaQuery.of(context).size.height,
             ),
-
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 142),
-                
                 Padding(
                   padding: const EdgeInsets.only(left: 56),
                   child: Image.asset(
@@ -31,9 +29,7 @@ class StartPage extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-
                 const SizedBox(height: 44),
-
                 Padding(
                   padding: const EdgeInsets.only(left: 56),
                   child: Column(
@@ -61,18 +57,21 @@ class StartPage extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 isMobile ? const SizedBox(height: 188) : const SizedBox(height: 191),
-
                 Padding(
                   padding: const EdgeInsets.only(left: 247, bottom: 50),
-                  child: Text(
-                    'Go',
-                    style: TextStyle(
-                      color: const Color(0xFFF38765),
-                      fontSize: 35,
-                      fontFamily: 'Inria Sans',
-                      fontWeight: FontWeight.w700,
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pushReplacementNamed(context, '/login');
+                    },
+                    child: const Text(
+                      'Go',
+                      style: TextStyle(
+                        color: Color(0xFFF38765),
+                        fontSize: 35,
+                        fontFamily: 'Inria Sans',
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ),

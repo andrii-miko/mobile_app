@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../components/text_field.dart';
 
@@ -19,7 +20,12 @@ class SignUpPage extends StatelessWidget {
                 const SizedBox(height: 12),
                 const Text(
                   'Let’s get started!',
-                  style: TextStyle(color: Color(0xFFF38765), fontSize: 30, fontFamily: 'Inria Sans', fontWeight: FontWeight.w400),
+                  style: TextStyle(
+                    color: Color(0xFFF38765), 
+                    fontSize: 30, 
+                    fontFamily: 'Inria Sans', 
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
                 const SizedBox(height: 30),
                 
@@ -33,24 +39,60 @@ class SignUpPage extends StatelessWidget {
                         labelText: "Password",
                         isObscure: true,
                       ),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 19),
+                        child: RichText(
+                          text: TextSpan(
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontFamily: 'Inria Sans',
+                              fontWeight: FontWeight.bold,
+                            ),
+                            children: [
+                              const TextSpan(
+                                text: "Already have an account? ",
+                                style: TextStyle(color: Color(0xFFC3D3D3)),
+                              ),
+                              TextSpan(
+                                text: "Sign In",
+                                style: const TextStyle(color: Color(0xFFF48866)),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.pushNamed(context, '/login');
+                                  },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
 
-                const SizedBox(height: 39),
-                Container(
-                  width: 144, height: 58,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD9D9D9).withOpacity(0.68),
-                    borderRadius: BorderRadius.circular(28),
-                  ),
-                  child: const Text(
-                    'Sign Up', 
-                    style: TextStyle(
-                      color: Color(0xFFF38765), 
-                      fontSize: 18
-                    )
+                const SizedBox(height: 21),
+                
+                GestureDetector(
+                  onTap: () {
+                    Navigator.pushReplacementNamed(context, '/tasks');
+                  },
+                  child: Container(
+                    width: 144, 
+                    height: 58,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFD9D9D9).withOpacity(0.68),
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                    child: const Text(
+                      'Sign Up', 
+                      style: TextStyle(
+                        color: Color(0xFFF38765), 
+                        fontSize: 18,
+                        fontFamily: 'Inria Sans',
+                        fontWeight: FontWeight.w400,
+                      )
+                    ),
                   ),
                 ),
               ],
